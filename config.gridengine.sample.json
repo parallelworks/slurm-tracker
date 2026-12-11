@@ -1,0 +1,13 @@
+{
+  "groupBy": ["project", "group"],
+  "allocations": {
+    "lab-a": "lab-a-onprem",
+    "lab-b": "lab-b-onprem"
+  },
+  "defaultAllocation": "",
+  "queues": {
+    "gpu.q": "gpu-core-hour"
+  },
+  "defaultSku": "cpu-core-hour",
+  "cluster": "hpc"
+}

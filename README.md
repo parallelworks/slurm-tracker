@@ -2,6 +2,8 @@
 
 Tracks Slurm jobs and uploads them as usage data to the Parallel Works ACTIVATE platform.
 
+For clusters run by Grid Engine, see [gridengine-tracker](cmd/gridengine-tracker/README.md), built and released from this repository.
+
 ## Overview
 
 The ACTIVATE platform allows users to access cloud and on-prem compute resources. It includes a budget system for tracking arbitrary usage types such as `CORE_HOUR`, `MEMORY`, `STORAGE`, `LICENSE_HOURS`, etc.
