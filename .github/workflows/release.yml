@@ -45,12 +45,15 @@ jobs:
           CGO_ENABLED: 0
         run: |
           go build -ldflags="-s -w" -o slurm-tracker-${{ matrix.suffix }} ./cmd/slurm-tracker
+          go build -ldflags="-s -w" -o gridengine-tracker-${{ matrix.suffix }} ./cmd/gridengine-tracker
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: slurm-tracker-${{ matrix.suffix }}
-          path: slurm-tracker-${{ matrix.suffix }}
+          path: |
+            slurm-tracker-${{ matrix.suffix }}
+            gridengine-tracker-${{ matrix.suffix }}
 
   release:
     name: Create Release
@@ -93,10 +96,10 @@ jobs:
       - name: Prepare release files
         run: |
           mkdir -p release
-          find artifacts -type f -name 'slurm-tracker-*' -exec mv {} release/ \;
+          find artifacts -type f -name '*-tracker-linux-*' -exec mv {} release/ \;
           chmod +x release/*
           cd release
-          for f in slurm-tracker-*; do
+          for f in *-tracker-linux-*; do
             sha256sum "$f" > "$f.sha256"
           done
 
@@ -118,6 +121,8 @@ jobs:
             |----------|--------------|------|
             | Linux | x86_64 (amd64) | `slurm-tracker-linux-amd64` |
             | Linux | ARM64 | `slurm-tracker-linux-arm64` |
+            | Linux | x86_64 (amd64) | `gridengine-tracker-linux-amd64` |
+            | Linux | ARM64 | `gridengine-tracker-linux-arm64` |
 
             ### Installation
 
